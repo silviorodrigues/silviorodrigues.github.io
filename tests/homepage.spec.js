@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 const projects = [
   ['KOHO', 'https://www.koho.ca/', 'Staff Software Engineer, working out how everyday banking could feel simpler.'],
-  ['alugaTI', 'https://alugati.com', 'Rethinking how companies get their tech: rent it, keep it current, and get support built in.'],
+  ['Girotela', 'https://girotela.com.br', "Turning any TV into a shop's promo screen: upload images and videos, set a schedule, and it updates itself."],
   ['Front In Vale', 'https://frontinvale.com.br', "A front-end conference in Brazil's Vale do Paraíba, sharing how the web works and how to build it better."]
 ];
 const socials = [['Email', 'mailto:hi@silviorodrigues.dev'], ['LinkedIn', 'https://www.linkedin.com/in/silviorrr/'], ['GitHub', 'https://github.com/silviorodrigues']];
@@ -87,7 +87,7 @@ test('US2 no JavaScript retains all content and navigation', async ({ browser })
   await expect(page.getByRole('heading',{level:1})).toHaveText('Silvio Rodrigues'); await expect(page.getByRole('link')).toHaveCount(6);await expect(page.locator('.theme-control')).toBeHidden();for(const [name] of socials) await expect(page.getByRole('link',{name,exact:true}).locator('.icon-fallback')).toBeVisible();await context.close();
 });
 test('US2 failed font, portrait, logo and decoration preserve layout and actions', async ({ page })=> {
-  for(const resource of ['**/*.woff2','**/portrait.jpeg','**/koho.png','**/alugati.svg','**/front-in-vale.svg','**/ochre.svg','**/squiggle.svg','**/divider.svg','**/arrow.svg']) {
+  for(const resource of ['**/*.woff2','**/portrait.jpeg','**/koho.png','**/girotela.svg','**/front-in-vale.svg','**/ochre.svg','**/squiggle.svg','**/divider.svg','**/arrow.svg']) {
     await page.route(resource,route=>route.abort());await visit(page);await page.setViewportSize({width:390,height:800});await readableLayout(page);
     for(const [name,url] of [...projects,...socials]) await expect(page.getByRole('link',{name,exact:true})).toHaveAttribute('href',url);
     const slot=await page.locator('.portrait-area').boundingBox();expect([slot.width,slot.height]).toEqual([112,112]);await page.unroute(resource);
@@ -161,7 +161,7 @@ test('US4 texture and pointer lift preserve neighbors and copy',async({page},inf
 });
 const resourceFiles = [
  'fonts/fraunces-normal.woff2','fonts/fraunces-italic.woff2','fonts/instrument-sans-normal.woff2','fonts/ibm-plex-mono-normal.woff2',
- 'portrait.jpeg','day/koho.png','day/alugati.svg','evening/alugati.svg','day/front-in-vale.svg','evening/front-in-vale.svg',
+ 'portrait.jpeg','day/koho.png','day/girotela.svg','day/front-in-vale.svg',
  'day/theme.svg','evening/theme.svg','day/email.svg','evening/email.svg','day/linkedin.svg','evening/linkedin.svg','day/github.svg','evening/github.svg',
  'day/ochre.svg','day/squiggle.svg','day/divider.svg','evening/divider.svg','mobile-day/divider.svg','card/arrow.svg','paper-grain.svg'
 ];
@@ -199,7 +199,7 @@ test('regression runtime resources are all local and both palettes/artwork switc
   if(await page.locator('html').getAttribute('data-theme')!==theme) await page.getByRole('button').click();
   const tokens=await page.evaluate(()=>{const s=getComputedStyle(document.documentElement);return ['paper','ink','muted','card','line','accent'].map(k=>s.getPropertyValue(`--${k}`).trim());});
   expect(tokens).toEqual(theme==='day'?['#f2ede3','#231f1c','#5a534c','#f8f4ec','#ddd3c4','#9c4a2a']:['#17140f','#efe8dc','#b7aea2','#1f1b16','#352e26','#e0987a']);
-  await expect(page.locator(`#alugati .${theme}-art`)).toBeVisible();
+  await expect(page.locator(`.divider .${theme}-art`)).toBeVisible();
   const inactive=theme==='day'?'evening':'day'; for(const element of await page.locator(`.${inactive}-art`).all()) await expect(element).toBeHidden();await expect(page.locator('.theme-control').locator(`.${theme}-icon`)).toBeVisible();
  }
  expect(requests.every(url=>url.startsWith('http://127.0.0.1:4173/'))).toBe(true);
