@@ -25,7 +25,7 @@ h1 em { display: block; color: var(--accent); font-weight: 300; }
 .work-list li { padding-top: 4px; }
 .work-card { display: flex; position: relative; gap: 20px; padding: 24px 28px; border: 1px solid var(--line); border-radius: 28px; background: var(--card); color: var(--ink); text-decoration: none; }
 #koho .work-card { border-top-right-radius: 8px; }
-#alugati .work-card { border-bottom-left-radius: 8px; }
+#girotela .work-card { border-bottom-left-radius: 8px; }
 #front-in-vale .work-card { border-bottom-right-radius: 8px; }
 .logo-slot { flex: 0 0 36px; width: 36px; height: 38px; display: flex; align-items: center; justify-content: center; }
 #koho .logo-slot img { border-radius: 10px; }
